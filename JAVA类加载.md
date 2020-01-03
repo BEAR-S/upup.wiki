@@ -1,6 +1,17 @@
-# 类加载器
-  3种类加载器：启动类加载器-->扩展类加载器-->系统（应用）类加载器。
-  启动类加载器：BootStrap ClassLoader，顶层加载器，负责加载核心类库，即环境变量下%JRE_HOME%\lib的类。
-  扩展类加载器：Extention ClassLoader,负责加载环境变量下%JRE_HOME%\lib\ext的类。
-  应用类加载器：负责加载系统类路径java -classpath或-D java.class.path 指定路径下的类，也就是我们常用的classpath路径。一般情况下该类加载是程序中默认的类加载器，通过ClassLoader.getSystemClassLoader()方法可以获取到该类加载。
-# 双亲委派
+## 类加载器
+  3种类加载器：启动类加载器-->扩展类加载器-->系统（应用）类加载器。  
+  启动类加载器：BootStrap ClassLoader，顶层加载器，负责加载核心类库，即环境变量下%JRE_HOME%\lib的类。  
+  扩展类加载器：Extention ClassLoader,负责加载环境变量下%JRE_HOME%\lib\ext的类。  
+  应用类加载器：负责加载系统类路径java -classpath或-D java.class.path 指定路径下的类，也就是我们常用的classpath路径。一般情况下该类加载是程序中默认的类加载器，通过ClassLoader.getSystemClassLoader()方法可以获取到该类加载。  
+
+## 双亲委派
+工作原理：一个类加载器收到了类加载请求，它并不会直接去加载，而是委托给父类的加载器去执行，如果父类加载器还存在其父类加载器，则进一步向上委托，请求最终到达顶层的启动类加载器，如果父类加载器可以完成类加载任务，就成功返回，若父类加载器无法完成此加载任务，就依次向下委派子加载器才去加载。
+
+## 初始类加载器与定义类加载器
+待补充
+
+## 命名空间
+待补充
+
+## 打破双亲委派，解决高层类无法实例化低层类（jdbc）
+contextClassLoader是Thread类中的一个属性，用来保存一个ClassLoader（默认:应用类加载器），并公开setter/getter方法，供用户使用。使用此线程的任何语句都可以用它来加载类。
