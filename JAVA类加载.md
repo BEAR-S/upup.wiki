@@ -18,3 +18,8 @@
 
 ## 打破双亲委派，解决高层类无法实例化低层类（jdbc）
 contextClassLoader是Thread类中的一个属性，用来保存一个ClassLoader（默认:应用类加载器），并公开setter/getter方法，供用户使用。使用此线程的任何语句都可以用它来加载类。
+
+## 调试相关
+跟踪类加载信息： -XX:+TraceClassLoading
+
+
